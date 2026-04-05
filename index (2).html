@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1B4F72">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sahar Abidi">
+<title>Sahar Abidi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#1B4F72;--navy2:#2471A3;--teal:#148F77;--teal2:#17A589;
+  --orange:#E67E22;--bg:#F2F3F4;--white:#fff;
+  --g1:#F8F9FA;--g2:#ECF0F1;
+  --tx:#1A252F;--tx2:#5D6D7E;--tx3:#ABB2B9;
+  --bd:#E8ECF0;--sh:0 2px 12px rgba(0,0,0,.07);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);max-width:430px;margin:0 auto;min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding-bottom:100px;animation:fu .25s ease}
+.screen.active{display:block}
+#sl.active{display:flex}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* LOGIN */
+#sl{flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#1B4F72 0%,#2471A3 45%,#148F77 100%);padding:32px 24px;min-height:100vh}
+.logo{width:76px;height:76px;background:rgba(255,255,255,.18);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;color:#fff;margin-bottom:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.lh1{color:#fff;font-size:24px;font-weight:900}
+.lar{color:rgba(255,255,255,.65);font-family:'Tajawal',sans-serif;font-size:13px;margin-bottom:28px}
+.lcard{background:#fff;border-radius:22px;padding:22px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+.tabs{display:flex;background:var(--g2);border-radius:11px;padding:3px;margin-bottom:18px}
+.tab{flex:1;padding:9px;border:none;background:transparent;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;color:var(--tx2);cursor:pointer;transition:.2s}
+.tab.active{background:var(--navy);color:#fff}
+.tc{display:none}.tc.active{display:block}
+.inp{width:100%;padding:13px 14px;background:var(--g1);border:1.5px solid var(--bd);border-radius:11px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:var(--tx);outline:none;margin-bottom:11px;transition:.2s}
+.inp:focus{border-color:var(--navy);background:#fff}
+.inp::placeholder{color:var(--tx3)}
+.btnl{width:100%;padding:14px;border:none;background:var(--navy);color:#fff;border-radius:11px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px;transition:.15s}
+.btnl:active{transform:scale(.98)}.btnl.teal{background:var(--teal)}
+.err{background:#FDECEA;color:#C0392B;border-radius:9px;padding:9px 12px;font-size:12px;margin-top:8px;display:none}
+
+/* APPBAR */
+.ab{background:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 0 var(--bd)}
+.abt1{font-size:15px;font-weight:800;color:var(--tx)}
+.abt2{font-size:10px;color:var(--tx2);font-family:'Tajawal',sans-serif}
+.abr{display:flex;align-items:center;gap:7px}
+.svdbtn{display:flex;align-items:center;gap:5px;padding:6px 10px;background:var(--g1);border-radius:10px;border:1px solid var(--bd);cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;font-size:10.5px;font-weight:600;color:var(--tx2);line-height:1.3}
+.ava{width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;cursor:pointer;border:2px solid var(--g2);flex-shrink:0}
+.pg{padding:14px 14px 0}
+
+/* WELCOME */
+.wb{background:#fff;border-radius:14px;padding:11px 13px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);margin-bottom:14px;border:1px solid var(--bd)}
+.wbt h2{font-size:13px;font-weight:900;color:var(--tx);line-height:1.3}
+.wbt h2 b{color:var(--navy)}
+.wbt .ws{font-size:10px;color:var(--tx2);margin-top:3px;line-height:1.4}
+.wbt .war{font-family:'Tajawal',sans-serif;font-size:9.5px;color:var(--tx3);margin-top:2px}
+.wimg{min-width:54px;height:54px;background:linear-gradient(135deg,#EBF5FB,#D6EAF8);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid #D6EAF8}
+.sh2{display:flex;align-items:center;justify-content:space-between;margin:0 0 11px}
+.sh2 h3{font-size:15px;font-weight:800;color:var(--tx)}
+.sha{font-size:12px;font-weight:600;color:var(--navy2);cursor:pointer}
+
+/* SUBJECT CARDS */
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:18px}
+.sc{background:#fff;border-radius:14px;padding:12px 7px 10px;text-align:center;cursor:pointer;border:1px solid var(--bd);box-shadow:var(--sh);transition:.18s}
+.sc:active{transform:scale(.94)}
+.sic{width:40px;height:40px;border-radius:10px;margin:0 auto 7px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.snm{font-size:10.5px;font-weight:800;color:var(--tx);margin-bottom:2px;line-height:1.3}
+.stp{font-size:9px;color:var(--tx3);line-height:1.4}
+
+/* AI CARD */
+.aic{background:linear-gradient(135deg,#148F77,#17A589);border-radius:16px;padding:15px;margin-bottom:18px;box-shadow:0 6px 20px rgba(20,143,119,.28)}
+.aih{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.aibot{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px}
+.aiht1{color:#fff;font-size:13px;font-weight:800}
+.aiht2{color:rgba(255,255,255,.7);font-size:10px;font-family:'Tajawal',sans-serif}
+.aibox{background:#fff;border-radius:11px;padding:10px 12px;margin-bottom:10px;cursor:text}
+.aibox textarea{width:100%;border:none;outline:none;resize:none;background:transparent;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--tx);line-height:1.5}
+.aibox textarea::placeholder{color:var(--tx3);font-size:11px}
+.aibox .arh{font-family:'Tajawal',sans-serif;font-size:10px;color:var(--tx3);margin-top:2px;direction:rtl;text-align:right}
+.aibtn{width:100%;background:var(--orange);color:#fff;border:none;border-radius:28px;padding:12px 18px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 4px 14px rgba(230,126,34,.38);transition:.15s}
+.aibtn:active{transform:scale(.97)}
+.aibtar{font-family:'Tajawal',sans-serif;font-size:10px;color:rgba(255,255,255,.6);text-align:center;margin-top:4px}
+
+/* EXAM CARDS */
+.erow{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.erow::-webkit-scrollbar{display:none}
+.ec{min-width:138px;background:#fff;border-radius:13px;padding:13px 12px;border:1px solid var(--bd);box-shadow:var(--sh);flex-shrink:0;cursor:pointer;transition:.18s}
+.ec:active{transform:scale(.96)}
+.ecsubj{font-size:13px;font-weight:800;color:var(--tx)}
+.ecmeta{font-size:11px;color:var(--tx2);margin-top:1px}
+.ectag{display:inline-block;padding:2px 7px;border-radius:5px;font-size:9px;font-weight:700;margin-top:7px;background:rgba(36,113,163,.1);color:var(--navy2)}
+
+/* BOTTOM NAV */
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;padding:8px 10px 18px;display:none;z-index:200;border-top:1px solid var(--bd);box-shadow:0 -2px 12px rgba(0,0,0,.07)}
+.bni{display:flex;gap:0;width:100%}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;cursor:pointer;border:1px solid var(--bd);background:var(--g1);transition:.18s;font-family:'Plus Jakarta Sans',sans-serif;margin:0 4px}
+.ni:first-child{margin-left:0}
+.ni:last-child{margin-right:0}
+.ni:active{transform:scale(.93)}
+.ni.active{background:var(--navy);border-color:var(--navy);box-shadow:0 3px 10px rgba(27,79,114,.25)}
+.niic{font-size:17px;line-height:1}
+.nilb{font-size:9px;font-weight:700;color:var(--tx2)}
+.ni.active .nilb{color:#fff;font-weight:800}
+
+/* SUBJECTS PAGE */
+.sdcard{background:#fff;border-radius:15px;margin-bottom:12px;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd)}
+.sdh{display:flex;align-items:center;gap:12px;padding:13px}
+.sdico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:23px}
+.sdn{font-size:15px;font-weight:800}
+.sdar{font-size:11px;color:var(--tx2);font-family:'Tajawal',sans-serif}
+.sdcnt{margin-left:auto;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700}
+.tlist{padding:0 13px 12px}
+.trow{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--g2)}
+.trow:last-child{border:none}
+.tdot{width:6px;height:6px;border-radius:50%;margin-right:9px;flex-shrink:0}
+.tnm{font-size:12.5px;flex:1}
+.tchips{display:flex;gap:5px}
+.tchip{padding:3px 7px;border-radius:7px;font-size:9.5px;font-weight:700}
+
+/* EXAMS PAGE */
+.frow2{display:flex;gap:7px;padding:11px 14px 4px;overflow-x:auto;scrollbar-width:none}
+.frow2::-webkit-scrollbar{display:none}
+.fb{padding:7px 15px;border-radius:20px;border:none;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;background:var(--g2);color:var(--tx2);transition:.15s}
+.fb.active{background:var(--navy);color:#fff}
+.eli{background:#fff;border-radius:13px;padding:14px;margin-bottom:9px;display:flex;align-items:center;gap:12px;box-shadow:var(--sh);border:1px solid var(--bd)}
+.epico{width:42px;height:42px;background:#FDECEA;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.einf{flex:1}
+.etit{font-size:13px;font-weight:800}
+.emeta2{display:flex;align-items:center;gap:6px;margin-top:4px}
+.etag2{display:inline-block;padding:2px 7px;border-radius:5px;font-size:9.5px;font-weight:700;background:rgba(36,113,163,.1);color:var(--navy2)}
+.eopen{padding:7px 13px;background:var(--navy);color:#fff;border:none;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer}
+.eopen:active{transform:scale(.95)}
+
+/* DRIVE PAGE */
+.dtabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:3px;margin-bottom:14px;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{padding:7px 14px;border-radius:20px;border:none;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;background:var(--g2);color:var(--tx2);transition:.15s;flex-shrink:0}
+.dtab.active{background:var(--navy);color:#fff}
+.dfile{background:#fff;border-radius:12px;padding:12px 13px;margin-bottom:8px;display:flex;align-items:center;gap:10px;border:1px solid var(--bd);box-shadow:var(--sh)}
+.dfile-name{flex:1;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbtn{padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.dbtn:active{transform:scale(.95)}
+
+/* AI CHAT */
+#sai{flex-direction:column;padding-bottom:0}
+#sai.active{display:flex}
+.cmsg{flex:1;overflow-y:auto;padding:13px;display:flex;flex-direction:column;gap:10px;padding-bottom:82px;min-height:calc(100vh - 58px)}
+.cempty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.ceico{width:76px;height:76px;background:rgba(20,143,119,.1);border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:38px;margin-bottom:18px}
+.ceh3{font-size:19px;font-weight:900;margin-bottom:7px}
+.cep2{font-family:'Tajawal',sans-serif;color:var(--tx2);font-size:13px;margin-bottom:22px}
+.qqs{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.qq{padding:7px 13px;background:var(--g1);border-radius:20px;border:1px solid var(--bd);font-size:11.5px;font-weight:600;color:var(--navy2);cursor:pointer;transition:.15s}
+.qq:active{background:var(--navy);color:#fff}
+.bub{display:flex;align-items:flex-end;gap:7px;animation:fu .25s ease}
+.bub.u{flex-direction:row-reverse}
+.bav2{width:30px;height:30px;border-radius:9px;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.bc{max-width:78%;padding:11px 13px;border-radius:15px;font-size:13.5px;line-height:1.55}
+.bub.u .bc{background:var(--navy);color:#fff;border-bottom-right-radius:3px}
+.bub.ai .bc{background:#fff;color:var(--tx);border-bottom-left-radius:3px;box-shadow:var(--sh)}
+.dots{display:flex;gap:4px;padding:3px 0}
+.dot{width:7px;height:7px;background:var(--teal2);border-radius:50%;animation:bop .8s infinite}
+.dot:nth-child(2){animation-delay:.18s}.dot:nth-child(3){animation-delay:.36s}
+@keyframes bop{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-5px);opacity:1}}
+.cbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#fff;padding:10px 14px 20px;box-shadow:0 -3px 16px rgba(0,0,0,.08);z-index:200}
+.crow{display:flex;gap:8px;align-items:flex-end}
+.cinp{flex:1;padding:11px 13px;background:var(--g1);border:1.5px solid var(--bd);border-radius:13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:var(--tx);outline:none;resize:none;max-height:96px;transition:.2s}
+.cinp:focus{border-color:var(--navy);background:#fff}
+.csend{width:44px;height:44px;background:var(--navy);border:none;border-radius:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:17px;transition:.15s;flex-shrink:0}
+.csend:active{transform:scale(.9)}.csend.off{background:var(--tx3)}
+.apib2{background:linear-gradient(135deg,#F39C12,#E67E22);border-radius:11px;padding:11px 13px;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.apib2 p{color:#fff;font-size:11.5px;font-weight:600;flex:1}
+.apibtn2{background:#fff;color:var(--orange);border:none;border-radius:7px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif}
+.apiw2{display:none;margin-bottom:12px;gap:7px}
+.apiw2.show{display:flex}
+.apiinp{flex:1;padding:10px 12px;background:var(--g1);border:1.5px solid var(--bd);border-radius:10px;font-size:12px;outline:none;font-family:'Plus Jakarta Sans',sans-serif}
+.apisave{padding:10px 13px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+
+/* BACK BUTTON */
+.backbtn{display:flex;align-items:center;gap:6px;padding:7px 14px;background:var(--orange);color:#fff;border:none;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 3px 10px rgba(230,126,34,.35);transition:.15s}
+.backbtn:active{transform:scale(.95)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;display:none;align-items:flex-end}
+.mo.open{display:flex}
+.ms{background:#fff;border-radius:22px 22px 0 0;padding:22px;width:100%;animation:fu .25s ease}
+.mav2{width:60px;height:60px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;margin:0 auto 10px}
+.mn2{text-align:center;font-size:17px;font-weight:800}
+.me2{text-align:center;color:var(--tx2);font-size:12.5px;margin-bottom:20px}
+.mact{display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:11px;cursor:pointer;font-size:13.5px;font-weight:700;color:#C0392B;background:#FDECEA;border:none;width:100%;font-family:'Plus Jakarta Sans',sans-serif}
+.mact:active{transform:scale(.98)}
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ══ -->
+<div id="sl" class="screen active">
+  <div class="logo">S</div>
+  <div class="lh1">Sahar Abidi</div>
+  <div class="lar">&#1587;&#1581;&#1585; &#1593;&#1576;&#1610;&#1583;&#1610;</div>
+  <div class="lcard">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Login</button>
+      <button class="tab" onclick="switchTab('register')">Register</button>
+    </div>
+    <div id="tl" class="tc active">
+      <input class="inp" id="le" type="email" placeholder="Email address">
+      <input class="inp" id="lp" type="password" placeholder="Password">
+      <button class="btnl" onclick="doLogin()">Login</button>
+      <div class="err" id="le2">Invalid email or password (min 6 chars)</div>
+    </div>
+    <div id="tr" class="tc">
+      <input class="inp" id="rn" type="text" placeholder="Full name">
+      <input class="inp" id="re" type="email" placeholder="Email address">
+      <input class="inp" id="rp" type="password" placeholder="Password (min. 6 chars)">
+      <button class="btnl teal" onclick="doReg()">Create Account</button>
+      <div class="err" id="re2">Please fill all fields correctly</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME ══ -->
+<div id="sh" class="screen">
+  <div class="ab">
+    <div><div class="abt1">Sahar Abidi</div><div class="abt2">&#1587;&#1581;&#1585; &#1593;&#1576;&#1610;&#1583;&#1610;</div></div>
+    <div class="abr">
+      <button class="svdbtn">&#128278; <span>Saved<br>Projects</span></button>
+      <div class="ava" id="hav" onclick="openM()">F</div>
+    </div>
+  </div>
+  <div class="pg">
+    <!-- Welcome Banner -->
+    <div class="wb">
+      <div class="wbt">
+        <h2>Welcome, <b id="wn">Student</b>!<br>Ready to learn?</h2>
+        <div class="ws">Access materials, practice exams,<br>and ask the AI Tutor.</div>
+        <div class="war">&#1587;&#1581;&#1585; &#1593;&#1576;&#1610;&#1583;&#1610; - &#1578;&#1593;&#1604;&#1605; &#1608;&#1578;&#1602;&#1583;&#1605;</div>
+      </div>
+      <div class="wimg">&#127891;</div>
+    </div>
+
+    <!-- Drive Quick Access -->
+    <div onclick="go('drive')" style="background:linear-gradient(135deg,#1B4F72,#2471A3);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:0 4px 16px rgba(27,79,114,.25)">
+      <div style="width:42px;height:42px;background:rgba(255,255,255,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px">&#128193;</div>
+      <div style="flex:1">
+        <div style="color:#fff;font-size:14px;font-weight:800">Sahar Drive</div>
+        <div style="color:rgba(255,255,255,.7);font-size:11px;font-family:'Tajawal',sans-serif">&#1585;&#1601;&#1593; &#1608;&#1578;&#1581;&#1605;&#1610;&#1604; &#1605;&#1604;&#1601;&#1575;&#1578; Google Drive</div>
+      </div>
+      <div style="color:rgba(255,255,255,.6);font-size:22px">&#8250;</div>
+    </div>
+
+    <!-- Subjects -->
+    <div class="sh2"><h3>Current Materials</h3><span class="sha" onclick="go('subjects')">See all</span></div>
+    <div class="srow" id="hsubj"></div>
+
+    <!-- AI Tutor -->
+    <div class="aic">
+      <div class="aih">
+        <div class="aibot">&#129302;</div>
+        <div><div class="aiht1">Ask the Advanced AI Tutor</div><div class="aiht2">&#1575;&#1587;&#1571;&#1604; &#1575;&#1604;&#1605;&#1593;&#1604;&#1605; &#1575;&#1604;&#1584;&#1603;&#1610; &#1575;&#1604;&#1605;&#1578;&#1602;&#1583;&#1605;</div></div>
+      </div>
+      <div class="aibox" onclick="document.getElementById('hq').focus()">
+        <textarea id="hq" rows="2" placeholder="Your question (Math, Physics, Chem...)"></textarea>
+        <div class="arh">&#1575;&#1603;&#1578;&#1576; &#1587;&#1572;&#1575;&#1604;&#1603; (&#1585;&#1610;&#1575;&#1590;&#1610;&#1575;&#1578;&#8203;&#1548; &#1601;&#1610;&#1586;&#1610;&#1575;&#1569;...)</div>
+      </div>
+      <button class="aibtn" onclick="sendHQ()">Demander &#224; l'IA &#10148;</button>
+      <div class="aibtar">&#1575;&#1587;&#1571;&#1604; &#1575;&#1604;&#1584;&#1603;&#1575;&#1569; &#1575;&#1604;&#1575;&#1589;&#1591;&#1606;&#1575;&#1593;&#1610;</div>
+    </div>
+
+    <!-- Recent Exams -->
+    <div class="sh2"><h3>Recently Accessed Past Exams</h3><span class="sha" onclick="go('exams')">View all</span></div>
+    <div class="erow" id="hexams"></div>
+    <div style="height:8px"></div>
+  </div>
+</div>
+
+<!-- ══ SUBJECTS ══ -->
+<div id="ss" class="screen">
+  <div class="ab">
+    <button class="backbtn" onclick="go('home')">&#8592; رجوع</button>
+    <div><div class="abt1">Study Materials</div><div class="abt2">&#1575;&#1604;&#1605;&#1608;&#1575;&#1583; &#1575;&#1604;&#1583;&#1585;&#1575;&#1587;&#1610;&#1577;</div></div>
+    <div class="ava" id="sav" onclick="openM()">F</div>
+  </div>
+  <div class="pg" id="slist"></div>
+</div>
+
+<!-- ══ SINGLE SUBJECT ══ -->
+<div id="ssubj" class="screen">
+  <div class="ab">
+    <button class="backbtn" onclick="go('home')">&#8592; رجوع</button>
+    <div style="text-align:center"><div class="abt1" id="subj-title"></div><div class="abt2" id="subj-ar"></div></div>
+    <div class="ava" id="subjav" onclick="openM()">F</div>
+  </div>
+  <div class="pg" id="subj-content"></div>
+</div>
+
+<!-- ══ EXAMS ══ -->
+<div id="se" class="screen">
+  <div class="ab">
+    <button class="backbtn" onclick="go('home')">&#8592; رجوع</button>
+    <div><div class="abt1">Past Exams</div><div class="abt2">&#1575;&#1604;&#1575;&#1605;&#1578;&#1581;&#1575;&#1606;&#1575;&#1578; &#1575;&#1604;&#1587;&#1575;&#1576;&#1602;&#1577;</div></div>
+    <div class="ava" id="eav" onclick="openM()">F</div>
+  </div>
+  <div class="frow2" id="frow"></div>
+  <div class="pg" id="elist"></div>
+</div>
+
+<!-- ══ DRIVE ══ -->
+<div id="sdrive" class="screen">
+  <div class="ab">
+    <button class="backbtn" onclick="go('home')">&#8592; رجوع</button>
+    <div><div class="abt1">&#128193; Sahar Drive</div><div class="abt2">&#1605;&#1604;&#1601;&#1575;&#1578; Google Drive</div></div>
+    <div class="ava" id="dav" onclick="openM()">F</div>
+  </div>
+  <div class="pg">
+    <input type="file" id="drive-file" style="display:none" onchange="driveUpload()">
+    <button id="drive-upbtn" onclick="document.getElementById('drive-file').click()"
+      style="width:100%;padding:13px;background:#27AE60;color:#fff;border:none;border-radius:13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px">
+      &#128193; &#1575;&#1585;&#1601;&#1593; &#1605;&#1604;&#1601; &#1580;&#1583;&#1610;&#1583;
+    </button>
+    <div id="drive-loader" style="display:none;text-align:center;padding:10px;background:#FEF9E7;border-radius:10px;color:#E67E22;font-weight:700;margin-bottom:12px;font-family:'Tajawal',sans-serif">
+      &#9203; &#1580;&#1575;&#1585;&#1610; &#1575;&#1604;&#1585;&#1601;&#1593;... &#1575;&#1606;&#1578;&#1592;&#1585;
+    </div>
+    <div class="dtabs" id="dtabs"></div>
+    <div id="drive-list">
+      <div style="text-align:center;padding:30px;color:var(--tx3);font-family:'Tajawal',sans-serif">&#1575;&#1582;&#1578;&#1585; &#1605;&#1575;&#1583;&#1577; &#1604;&#1593;&#1585;&#1590; &#1575;&#1604;&#1605;&#1604;&#1601;&#1575;&#1578;</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ AI ══ -->
+<div id="sai" class="screen">
+  <div class="ab">
+    <div><div class="abt1">AI Tutor &#129302;</div><div class="abt2">&#1587;&#1581;&#1585; - &#1575;&#1604;&#1605;&#1593;&#1604;&#1605; &#1575;&#1604;&#1584;&#1603;&#1610; &#1575;&#1604;&#1605;&#1578;&#1602;&#1583;&#1605;</div></div>
+    <button onclick="clearChat()" style="background:var(--g1);border:1px solid var(--bd);padding:7px 10px;border-radius:9px;cursor:pointer;font-size:14px">&#128465;</button>
+  </div>
+  <div style="padding:12px 14px 0">
+    <div class="apib2" id="apib">
+      <p>&#9888;&#65039; Add Claude API key to activate AI Tutor</p>
+      <button class="apibtn2" onclick="toggleApi()">Add Key</button>
+    </div>
+    <div class="apiw2" id="apiw">
+      <input class="apiinp" id="apiinp" type="password" placeholder="sk-ant-...">
+      <button class="apisave" onclick="saveKey()">Save</button>
+    </div>
+  </div>
+  <div class="cmsg" id="cmsg">
+    <div class="cempty" id="cempty">
+      <div class="ceico">&#129302;</div>
+      <div class="ceh3">Ask me anything!</div>
+      <div class="cep2">&#1575;&#1587;&#1571;&#1604;&#1606;&#1610; &#1593;&#1606; &#1575;&#1604;&#1585;&#1610;&#1575;&#1590;&#1610;&#1575;&#1578;&#1548; &#1575;&#1604;&#1601;&#1610;&#1586;&#1610;&#1575;&#1569;&#1548; &#1575;&#1604;&#1603;&#1610;&#1605;&#1610;&#1575;&#1569;...</div>
+      <div class="qqs">
+        <div class="qq" onclick="sq('Solve: x^2 + 5x + 6 = 0')">x&#178; + 5x + 6 = 0</div>
+        <div class="qq" onclick="sq('Explain Newton s 3 laws')">Newton's laws</div>
+        <div class="qq" onclick="sq('What is oxidation?')">Oxidation?</div>
+        <div class="qq" onclick="sq('كيف أحل المعادلات التفاضلية؟')">&#1575;&#1604;&#1605;&#1593;&#1575;&#1583;&#1604;&#1575;&#1578; &#1575;&#1604;&#1578;&#1601;&#1575;&#1590;&#1604;&#1610;&#1577;</div>
+      </div>
+    </div>
+  </div>
+  <div class="cbar">
+    <div class="crow">
+      <textarea class="cinp" id="cinp" rows="1"
+        placeholder="Ask a question... / اكتب سؤالك..."
+        onkeydown="ckEnter(event)" oninput="autoResize(this)"></textarea>
+      <button class="csend" id="csend" onclick="sendMsg()">&#10148;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BOTTOM NAV ══ -->
+<nav class="bn" id="bn">
+  <div class="bni">
+    <button class="ni active" id="n-sh" onclick="go('home')"><span class="niic">&#127968;</span><span class="nilb">Home</span></button>
+    <button class="ni" id="n-ss" onclick="go('subjects')"><span class="niic">&#128218;</span><span class="nilb">Matières</span></button>
+    <button class="ni" id="n-se" onclick="go('exams')"><span class="niic">&#128221;</span><span class="nilb">Examens</span></button>
+    <button class="ni" id="n-sdrive" onclick="go('drive')"><span class="niic">&#128193;</span><span class="nilb">Drive</span></button>
+  </div>
+</nav>
+
+<!-- ══ PROFILE MODAL ══ -->
+<div class="mo" id="mo" onclick="closeM(event)">
+  <div class="ms">
+    <div class="mav2" id="mav">F</div>
+    <div class="mn2" id="mn">Student</div>
+    <div class="me2" id="mme"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b181f1e0f0e051f2b0e060a020745080406">[email&#160;protected]</a></div>
+    <button class="mact" onclick="doLogout()">&#128682; &nbsp;Logout</button>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+var SUBJS = [
+  {id:'math', name:'Mathematics', ar:'الرياضيات', ic:'➕',    cl:'#1B4F72', bg:'#EBF5FB', tp:['Calculus','Algebra','Statistics','Trigonometry'],    drive:'https://drive.google.com/drive/folders/1iqTE6GA9z_4_Ofa1y5B5gRJBdwzrdv9e'},
+  {id:'phys', name:'Physics',     ar:'الفيزياء',  ic:'⚛️',   cl:'#148F77', bg:'#E8F8F5', tp:['Mechanics','Electricity','Optics','Thermodynamics'], drive:'https://drive.google.com/drive/folders/1aas_xbXLFGyxGreAND5irPLKWOHH6HQR'},
+  {id:'chem', name:'Chemistry',   ar:'الكيمياء',  ic:'🧪',   cl:'#6C3483', bg:'#F5EEF8', tp:['Organic','Inorganic','Physical Chemistry'],            drive:'https://drive.google.com/drive/folders/1sxQeJtqXUzIUlZo7m4RmcCBqe4FUzNwD'},
+  {id:'sci',  name:'Science',     ar:'العلوم',    ic:'🔬',   cl:'#117A65', bg:'#E8F8F5', tp:['Sciences de la vie','Sciences de la terre'],            drive:''},
+  {id:'ara',  name:'Arabic',      ar:'العربية',   ic:'✍️',   cl:'#922B21', bg:'#FADBD8', tp:['نصوص','قواعد','تعبير'],                                drive:'https://drive.google.com/drive/folders/1eYIPcqB6KlVfF6NdjgjeBi9LXqio8Qgl'},
+  {id:'fra',  name:'Français',    ar:'الفرنسية',  ic:'🇫🇷', cl:'#1A5276', bg:'#EBF5FB', tp:['Grammaire','Expression','Lecture'],                    drive:'https://drive.google.com/drive/folders/1iqTE6GA9z_4_Ofa1y5B5gRJBdwzrdv9e'},
+  {id:'phi',  name:'Philosophie', ar:'الفلسفة',   ic:'🧠',   cl:'#6E2F8A', bg:'#F5EEF8', tp:['Logique','Éthique','Épistémologie'],                   drive:'https://drive.google.com/drive/folders/1baFkuKKgr74tJM4gGwS1isi66aQh4wDq'},
+  {id:'ang',  name:'Anglais',     ar:'الإنجليزية',ic:'🇬🇧', cl:'#784212', bg:'#FEF9E7', tp:['Reading','Writing','Grammar'],                         drive:'https://drive.google.com/drive/folders/1X8CvRooTAENUiXmEQWIbQwV66iQVZLNX'}
+];
+
+var EXAMS = [
+  {s:'Mathematics', y:'2024', t:'EMSAT',    a:true},
+  {s:'Physics',     y:'2024', t:'EMSAT',    a:true},
+  {s:'Chemistry',   y:'2023', t:'Ministry', a:false},
+  {s:'Mathematics', y:'2023', t:'EMSAT',    a:true},
+  {s:'Français',    y:'2024', t:'Ministry', a:false},
+  {s:'Anglais',     y:'2023', t:'Practice', a:true},
+  {s:'Philosophie', y:'2024', t:'Ministry', a:false}
+];
+
+var DRIVE_URL = 'https://script.google.com/macros/s/AKfycbzwoxODvGM9p_Wrjaq2qVlX6UtoZzK_Hs4rzaARaVglUH3QvNIEVJdTlsIfYeOuIRKw/exec';
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+var user  = null;
+var hist  = [];
+var busy  = false;
+var key   = localStorage.getItem('ckey') || '';
+var efilt = 'All';
+var driveSubj = 'math';
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+window.onload = function() {
+  var s = localStorage.getItem('suser');
+  if (s) { user = JSON.parse(s); showApp(); }
+  if (key) hideBanner();
+  renderDriveTabs();
+};
+
+// ══════════════════════════════════════════
+// AUTH
+// ══════════════════════════════════════════
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach(function(b, i) {
+    b.classList.toggle('active', (i === 0 && t === 'login') || (i === 1 && t === 'register'));
+  });
+  document.getElementById('tl').classList.toggle('active', t === 'login');
+  document.getElementById('tr').classList.toggle('active', t === 'register');
+}
+
+function doLogin() {
+  var e = document.getElementById('le').value.trim();
+  var p = document.getElementById('lp').value;
+  if (!e.includes('@') || p.length < 6) {
+    document.getElementById('le2').style.display = 'block';
+    return;
+  }
+  document.getElementById('le2').style.display = 'none';
+  user = {
+    name: e.split('@')[0].charAt(0).toUpperCase() + e.split('@')[0].slice(1),
+    email: e
+  };
+  localStorage.setItem('suser', JSON.stringify(user));
+  showApp();
+}
+
+function doReg() {
+  var n = document.getElementById('rn').value.trim();
+  var e = document.getElementById('re').value.trim();
+  var p = document.getElementById('rp').value;
+  if (!n || !e.includes('@') || p.length < 6) {
+    document.getElementById('re2').style.display = 'block';
+    return;
+  }
+  document.getElementById('re2').style.display = 'none';
+  user = { name: n, email: e };
+  localStorage.setItem('suser', JSON.stringify(user));
+  showApp();
+}
+
+function showApp() {
+  document.getElementById('sl').classList.remove('active');
+  document.getElementById('bn').style.display = 'flex';
+  go('home');
+  render();
+}
+
+function doLogout() {
+  localStorage.removeItem('suser');
+  user = null;
+  hist = [];
+  closeM();
+  document.getElementById('bn').style.display = 'none';
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  document.getElementById('sl').classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════
+var screenMap = {home:'sh', subjects:'ss', exams:'se', drive:'sdrive', ai:'sai', subj:'ssubj'};
+
+function go(p) {
+  document.querySelectorAll('.screen').forEach(function(s) { s.classList.remove('active'); });
+  var sid = screenMap[p];
+  if (!sid) return;
+  var scr = document.getElementById(sid);
+  if (!scr) return;
+  scr.classList.add('active');
+  document.querySelectorAll('.ni').forEach(function(n) { n.classList.remove('active'); });
+  var ni = document.getElementById('n-' + sid);
+  if (ni) ni.classList.add('active');
+  window.scrollTo(0, 0);
+  if (p === 'drive') driveLoad(driveSubj);
+}
+
+// ══════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════
+function render() {
+  if (!user) return;
+  var i = user.name[0].toUpperCase();
+  ['hav','sav','eav','dav','mav'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = i;
+  });
+  document.getElementById('wn').textContent = user.name.split(' ')[0];
+  document.getElementById('mn').textContent = user.name;
+  document.getElementById('mme').textContent = user.email;
+  renderHomeSubj();
+  renderHomeExams();
+  renderSubjects();
+  renderExams();
+}
+
+function renderHomeSubj() {
+  document.getElementById('hsubj').innerHTML = SUBJS.map(function(s) {
+    return '<div class="sc" onclick="goSubj(\'' + s.id + '\')">' +
+      '<div class="sic" style="background:' + s.bg + '">' + s.ic + '</div>' +
+      '<div class="snm">' + s.name + '</div>' +
+      '<div class="stp">' + s.tp.slice(0,2).join(', ') + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function renderHomeExams() {
+  document.getElementById('hexams').innerHTML = EXAMS.slice(0,4).map(function(e) {
+    return '<div class="ec" onclick="go(\'exams\')">' +
+      '<div class="ecsubj">' + e.s + '</div>' +
+      '<div class="ecmeta">' + e.y + '</div>' +
+      '<div class="ectag">' + e.t + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+function renderSubjects() {
+  document.getElementById('slist').innerHTML = SUBJS.map(function(s) {
+    return '<div class="sdcard" onclick="goSubj(\'' + s.id + '\')" style="cursor:pointer">' +
+      '<div class="sdh" style="background:' + s.bg + '30">' +
+        '<div class="sdico" style="background:' + s.bg + '">' + s.ic + '</div>' +
+        '<div><div class="sdn">' + s.name + '</div><div class="sdar">' + s.ar + '</div></div>' +
+        '<div class="sdcnt" style="background:' + s.cl + '18;color:' + s.cl + '">' + s.tp.length + ' topics</div>' +
+      '</div>' +
+      '<div class="tlist">' + s.tp.map(function(t) {
+        return '<div class="trow">' +
+          '<div class="tdot" style="background:' + s.cl + '"></div>' +
+          '<div class="tnm">' + t + '</div>' +
+          '<div class="tchips">' +
+            '<div class="tchip" style="background:#FDECEA;color:#C0392B">📄 PDF</div>' +
+            '<div class="tchip" style="background:#D5F5E3;color:#1E8449">❓ Quiz</div>' +
+          '</div></div>';
+      }).join('') + '</div></div>';
+  }).join('');
+}
+
+function goSubj(id) {
+  var s = SUBJS.find(function(x){ return x.id === id; });
+  if (!s) return;
+
+  document.getElementById('subj-title').textContent = s.name;
+  document.getElementById('subj-ar').textContent = s.ar;
+  var i = user ? user.name[0].toUpperCase() : '?';
+  document.getElementById('subjav').textContent = i;
+
+  var html = '<div style="margin-bottom:8px;padding:12px;background:' + s.bg + ';border-radius:14px;display:flex;align-items:center;gap:10px;border:1px solid ' + s.cl + '30">' +
+    '<div style="font-size:28px">' + s.ic + '</div>' +
+    '<div style="flex:1"><div style="font-size:15px;font-weight:900;color:' + s.cl + '">' + s.name + '</div>' +
+    '<div style="font-size:11px;color:var(--tx2);font-family:Tajawal,sans-serif">' + s.ar + ' — ' + s.tp.length + ' topics</div></div>' +
+    (s.drive ? '<a href="' + s.drive + '" target="_blank" style="padding:6px 11px;background:' + s.cl + ';color:#fff;border-radius:9px;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap">📂 Drive</a>' : '') +
+    '</div>';
+
+  s.tp.forEach(function(t, idx) {
+    var topicKey = s.id + '_' + t.replace(/\s+/g,'_');
+    html += '<div class="sdcard" style="margin-bottom:12px">' +
+      '<div class="sdh" style="background:' + s.bg + '30;cursor:pointer" onclick="toggleTopic(\'' + topicKey + '\')">' +
+        '<div class="tdot" style="width:10px;height:10px;border-radius:50%;background:' + s.cl + ';flex-shrink:0"></div>' +
+        '<div style="flex:1;font-size:13.5px;font-weight:800;color:var(--tx)">' + t + '</div>' +
+        '<div id="arr-' + topicKey + '" style="font-size:13px;color:var(--tx3);transition:.2s">▼</div>' +
+      '</div>' +
+      '<div id="tp-' + topicKey + '" style="display:none;padding:10px 13px">' +
+        '<input type="file" id="fin-' + topicKey + '" style="display:none" onchange="topicUpload(\'' + topicKey + '\',\'' + s.id + '\',\'' + t + '\')">' +
+        '<button onclick="document.getElementById(\'fin-' + topicKey + '\').click()" style="width:100%;padding:9px;background:' + s.cl + ';color:#fff;border:none;border-radius:10px;font-family:Plus Jakarta Sans,sans-serif;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">📎 رفع ملف — ' + t + '</button>' +
+        '<div id="upl-' + topicKey + '" style="display:none;text-align:center;padding:7px;background:#FEF9E7;border-radius:8px;color:#E67E22;font-size:11px;font-weight:700;margin-top:8px;font-family:Tajawal,sans-serif">⏳ جاري الرفع... انتظر</div>' +
+        '<div id="ok-' + topicKey + '" style="display:none;text-align:center;padding:7px;background:#D5F5E3;border-radius:8px;color:#1E8449;font-size:11px;font-weight:700;margin-top:8px;font-family:Tajawal,sans-serif">✅ تم الرفع بنجاح!</div>' +
+        '<div id="fls-' + topicKey + '" style="margin-top:10px"></div>' +
+      '</div>' +
+    '</div>';
+  });
+
+  document.getElementById('subj-content').innerHTML = html;
+  go('subj');
+}
+
+function toggleTopic(key) {
+  var el = document.getElementById('tp-' + key);
+  var arr = document.getElementById('arr-' + key);
+  var open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'block';
+  arr.style.transform = open ? '' : 'rotate(180deg)';
+  if (!open) loadTopicFiles(key);
+}
+
+function loadTopicFiles(key) {
+  var el = document.getElementById('fls-' + key);
+  if (!el) return;
+  el.innerHTML = '<div style="text-align:center;padding:8px;color:var(--tx3);font-family:Tajawal,sans-serif;font-size:11px">⏳ جاري التحميل...</div>';
+  // نستخرج اسم المادة الأساسي من الـ key (مثلاً: math من math_Calculus)
+  var subjId = key.split('_')[0];
+  fetch(DRIVE_URL + '?action=list&subject=' + encodeURIComponent(subjId) + '&t=' + Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      if (!Array.isArray(data) || data.length === 0) {
+        el.innerHTML = '<div style="text-align:center;padding:8px;color:var(--tx3);font-family:Tajawal,sans-serif;font-size:11px">📂 لا توجد ملفات بعد</div>';
+        return;
+      }
+      // فلتر الملفات التي تبدأ بنفس الـ key الكامل (مثلاً: math_Calculus_)
+      var filtered = data.filter(function(f){ return f.name && f.name.indexOf(key + '_') === 0; });
+      if (filtered.length === 0) {
+        el.innerHTML = '<div style="text-align:center;padding:8px;color:var(--tx3);font-family:Tajawal,sans-serif;font-size:11px">📂 لا توجد ملفات بعد</div>';
+        return;
+      }
+      el.innerHTML = filtered.map(function(f){
+        // اعرض اسم الملف بدون الـ prefix
+        var displayName = f.name.indexOf(key + '_') === 0 ? f.name.slice(key.length + 1) : f.name;
+        return '<div class="dfile" style="margin-bottom:6px">' +
+          '<div style="font-size:18px">' + driveIcon(f.name) + '</div>' +
+          '<div class="dfile-name" style="font-size:12px">' + displayName + '</div>' +
+          '<a class="dbtn" href="' + f.url + '" target="_blank" style="background:var(--navy);color:#fff;margin-right:5px;font-size:11px;padding:5px 10px">⬇️</a>' +
+          '<button class="dbtn" onclick="topicDel(\'' + f.id + '\',\'' + key + '\')" style="background:#FDECEA;color:#C0392B;font-size:11px;padding:5px 10px">🗑️</button>' +
+          '</div>';
+      }).join('');
+    })
+    .catch(function(){
+      el.innerHTML = '<div style="color:#C0392B;font-size:11px;font-family:Tajawal,sans-serif;text-align:center">❌ خطأ في الاتصال</div>';
+    });
+}
+
+function topicUpload(key, subjId, topic) {
+  var f = document.getElementById('fin-' + key).files[0];
+  if (!f) return;
+  if (f.size > 10*1024*1024) { alert('الملف أكبر من 10MB'); return; }
+  var uplEl = document.getElementById('upl-' + key);
+  var okEl  = document.getElementById('ok-' + key);
+  if (uplEl) uplEl.style.display = 'block';
+  if (okEl)  okEl.style.display  = 'none';
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var b64 = e.target.result.split(',')[1];
+    fetch(DRIVE_URL, {
+      method:'POST', mode:'no-cors',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify({action:'upload', filename: key + '_' + f.name, mimeType: f.type, base64: b64})
+    }).then(function(){
+      setTimeout(function(){
+        if (uplEl) uplEl.style.display = 'none';
+        if (okEl)  okEl.style.display  = 'block';
+        document.getElementById('fin-' + key).value = '';
+        loadTopicFiles(key);
+      }, 3500);
+    }).catch(function(){
+      if (uplEl) uplEl.style.display = 'none';
+      alert('❌ خطأ في الرفع، حاول مجدداً');
+    });
+  };
+  reader.readAsDataURL(f);
+}
+
+function topicDel(id, key) {
+  if (!confirm('حذف هذا الملف؟')) return;
+  fetch(DRIVE_URL, {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'text/plain'},
+    body: JSON.stringify({action:'delete', id: id})
+  }).then(function(){
+    setTimeout(function(){ loadTopicFiles(key); }, 1500);
+  });
+}
+
+function renderExams() {
+  var fl = ['All','EMSAT','Ministry','Practice'];
+  document.getElementById('frow').innerHTML = fl.map(function(f) {
+    return '<button class="fb' + (f === efilt ? ' active' : '') + '" onclick="setEFilt(\'' + f + '\')">' + f + '</button>';
+  }).join('');
+  var data = efilt === 'All' ? EXAMS : EXAMS.filter(function(e) { return e.t === efilt; });
+  document.getElementById('elist').innerHTML = data.map(function(e) {
+    var ekey = 'exam_' + e.s.replace(/\s+/g,'_') + '_' + e.y + '_' + e.t;
+    return '<div class="sdcard" style="margin-bottom:10px">' +
+      '<div class="sdh" style="cursor:pointer" onclick="toggleTopic(\'' + ekey + '\')">' +
+        '<div class="epico" style="width:38px;height:38px;background:#FDECEA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">📄</div>' +
+        '<div style="flex:1">' +
+          '<div style="font-size:13px;font-weight:800">' + e.s + ' — ' + e.y + '</div>' +
+          '<div style="display:flex;gap:6px;margin-top:3px">' +
+            '<span class="etag2">' + e.t + '</span>' +
+            (e.a ? '<span style="color:#27AE60;font-size:10px;font-weight:700">✅ Answers</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div id="arr-' + ekey + '" style="font-size:13px;color:var(--tx3);transition:.2s">▼</div>' +
+      '</div>' +
+      '<div id="tp-' + ekey + '" style="display:none;padding:10px 13px">' +
+        '<input type="file" id="fin-' + ekey + '" style="display:none" onchange="topicUpload(\'' + ekey + '\',\'exam\',\'' + e.s + ' ' + e.y + '\')">' +
+        '<button onclick="document.getElementById(\'fin-' + ekey + '\').click()" style="width:100%;padding:9px;background:var(--navy);color:#fff;border:none;border-radius:10px;font-family:Plus Jakarta Sans,sans-serif;font-size:12px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px">📎 رفع ملف — ' + e.s + ' ' + e.y + '</button>' +
+        '<div id="upl-' + ekey + '" style="display:none;text-align:center;padding:7px;background:#FEF9E7;border-radius:8px;color:#E67E22;font-size:11px;font-weight:700;margin-top:8px;font-family:Tajawal,sans-serif">⏳ جاري الرفع... انتظر</div>' +
+        '<div id="ok-' + ekey + '" style="display:none;text-align:center;padding:7px;background:#D5F5E3;border-radius:8px;color:#1E8449;font-size:11px;font-weight:700;margin-top:8px;font-family:Tajawal,sans-serif">✅ تم الرفع بنجاح!</div>' +
+        '<div id="fls-' + ekey + '" style="margin-top:10px"></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function setEFilt(f) { efilt = f; renderExams(); }
+
+// ══════════════════════════════════════════
+// PROFILE MODAL
+// ══════════════════════════════════════════
+function openM() { document.getElementById('mo').classList.add('open'); }
+function closeM(e) {
+  if (!e || e.target === document.getElementById('mo')) {
+    document.getElementById('mo').classList.remove('open');
+  }
+}
+
+// ══════════════════════════════════════════
+// SAHAR DRIVE
+// ══════════════════════════════════════════
+function renderDriveTabs() {
+  document.getElementById('dtabs').innerHTML = SUBJS.map(function(s) {
+    return '<button class="dtab' + (s.id === driveSubj ? ' active' : '') +
+      '" onclick="driveLoad(\'' + s.id + '\')">' + s.ic + ' ' + s.ar + '</button>';
+  }).join('');
+}
+
+function driveLoad(subj) {
+  if (subj) driveSubj = subj;
+  renderDriveTabs();
+  var list = document.getElementById('drive-list');
+  list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--tx3);font-family:Tajawal,sans-serif">⏳ جاري التحميل...</div>';
+  fetch(DRIVE_URL + '?action=list&subject=' + driveSubj + '&t=' + Date.now())
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (!Array.isArray(data) || data.length === 0) {
+        list.innerHTML = '<div style="text-align:center;padding:30px;color:var(--tx3);font-family:Tajawal,sans-serif">📂 لا توجد ملفات بعد</div>';
+        return;
+      }
+      list.innerHTML = data.map(function(f) {
+        return '<div class="dfile">' +
+          '<div style="font-size:22px">' + driveIcon(f.name) + '</div>' +
+          '<div class="dfile-name">' + f.name + '</div>' +
+          '<a class="dbtn" href="' + f.url + '" target="_blank" style="background:var(--navy);color:#fff;margin-right:6px">⬇️</a>' +
+          '<button class="dbtn" onclick="driveDel(\'' + f.id + '\')" style="background:#FDECEA;color:#C0392B">🗑️</button>' +
+          '</div>';
+      }).join('');
+    })
+    .catch(function() {
+      list.innerHTML = '<div style="text-align:center;padding:20px;color:#C0392B;font-family:Tajawal,sans-serif">❌ خطأ في الاتصال بـ Google Drive</div>';
+    });
+}
+
+function driveUpload() {
+  var f = document.getElementById('drive-file').files[0];
+  if (!f) return;
+  if (f.size > 10 * 1024 * 1024) { alert('الملف أكبر من 10MB'); return; }
+  document.getElementById('drive-loader').style.display = 'block';
+  document.getElementById('drive-upbtn').disabled = true;
+  var reader = new FileReader();
+  reader.onload = function(e) {
+    var b64 = e.target.result.split(',')[1];
+    fetch(DRIVE_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({action:'upload', filename: driveSubj + '_' + f.name, mimeType: f.type, base64: b64})
+    }).then(function() {
+      setTimeout(function() {
+        document.getElementById('drive-loader').style.display = 'none';
+        document.getElementById('drive-upbtn').disabled = false;
+        document.getElementById('drive-file').value = '';
+        driveLoad();
+      }, 3500);
+    });
+  };
+  reader.readAsDataURL(f);
+}
+
+function driveDel(id) {
+  if (!confirm('حذف هذا الملف؟')) return;
+  fetch(DRIVE_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'text/plain'},
+    body: JSON.stringify({action:'delete', id: id})
+  }).then(function() {
+    setTimeout(function() { driveLoad(); }, 1500);
+  });
+}
+
+function driveIcon(name) {
+  var ext = (name.split('.').pop() || '').toLowerCase();
+  var icons = {pdf:'📄',doc:'📝',docx:'📝',ppt:'📊',pptx:'📊',xls:'📊',xlsx:'📊',jpg:'🖼️',jpeg:'🖼️',png:'🖼️',mp4:'🎬',mp3:'🎵',zip:'📦'};
+  return icons[ext] || '📎';
+}
+
+// ══════════════════════════════════════════
+// AI TUTOR
+// ══════════════════════════════════════════
+function toggleApi() { document.getElementById('apiw').classList.toggle('show'); }
+function saveKey() {
+  var v = document.getElementById('apiinp').value.trim();
+  if (!v) return;
+  key = v;
+  localStorage.setItem('ckey', key);
+  hideBanner();
+}
+function hideBanner() {
+  document.getElementById('apib').style.display = 'none';
+  document.getElementById('apiw').classList.remove('show');
+}
+function sendHQ() {
+  var q = document.getElementById('hq').value.trim();
+  if (!q) return;
+  document.getElementById('hq').value = '';
+  go('ai');
+  setTimeout(function() { send(q); }, 200);
+}
+function sq(q) { send(q); }
+function ckEnter(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); } }
+function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 96) + 'px'; }
+function sendMsg() {
+  var v = document.getElementById('cinp').value.trim();
+  if (!v || busy) return;
+  document.getElementById('cinp').value = '';
+  document.getElementById('cinp').style.height = 'auto';
+  send(v);
+}
+function send(msg) {
+  document.getElementById('cempty').style.display = 'none';
+  var c = document.getElementById('cmsg');
+  hist.push({role:'user', content: msg});
+  c.innerHTML += '<div class="bub u"><div class="bc">' + esc(msg) + '</div></div>';
+  var tid = 't' + Date.now();
+  c.innerHTML += '<div class="bub ai" id="' + tid + '"><div class="bav2">🤖</div><div class="bc"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div></div>';
+  scr();
+  busy = true;
+  document.getElementById('csend').classList.add('off');
+  if (!key) {
+    setTimeout(function() {
+      rmT(tid);
+      addAI('⚠️ Please add your Claude API key. Tap "Add Key" above.');
+    }, 800);
+    return;
+  }
+  callAPI(msg, tid);
+}
+function callAPI(msg, tid) {
+  fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': key,
+      'anthropic-version': '2023-06-01',
+      'anthropic-dangerous-direct-browser-access': 'true'
+    },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1024,
+      system: 'You are Sahar AI Tutor for students of Sahar Abidi. Specialise in Math, Physics, Chemistry, Science, Arabic, French, Philosophy, English. Reply in the same language as the student. Be clear, step-by-step, encouraging.',
+      messages: hist
+    })
+  }).then(function(r) { return r.json(); })
+    .then(function(d) {
+      rmT(tid);
+      if (d.content && d.content[0]) {
+        var t = d.content[0].text;
+        hist.push({role:'assistant', content: t});
+        addAI(t);
+      } else {
+        addAI('Error: ' + (d.error ? d.error.message : 'Unknown error'));
+      }
+    })
+    .catch(function() { rmT(tid); addAI('Connection error. Check your internet.'); });
+}
+function rmT(id) {
+  var el = document.getElementById(id);
+  if (el) el.remove();
+  busy = false;
+  document.getElementById('csend').classList.remove('off');
+}
+function addAI(t) {
+  var c = document.getElementById('cmsg');
+  c.innerHTML += '<div class="bub ai"><div class="bav2">🤖</div><div class="bc">' + esc(t) + '</div></div>';
+  scr();
+}
+function scr() {
+  var c = document.getElementById('cmsg');
+  setTimeout(function() { c.scrollTop = c.scrollHeight; }, 80);
+}
+function clearChat() {
+  hist = [];
+  document.getElementById('cmsg').innerHTML =
+    '<div class="cempty" id="cempty">' +
+    '<div class="ceico">🤖</div>' +
+    '<div class="ceh3">Ask me anything!</div>' +
+    '<div class="cep2">اسألني عن الرياضيات، الفيزياء، الكيمياء...</div>' +
+    '<div class="qqs">' +
+    '<div class="qq" onclick="sq(\'Solve: x^2 + 5x + 6 = 0\')">x² + 5x + 6 = 0</div>' +
+    '<div class="qq" onclick="sq(\'Explain Newton s 3 laws\')">Newton\'s laws</div>' +
+    '<div class="qq" onclick="sq(\'What is oxidation?\')">Oxidation?</div>' +
+    '<div class="qq" onclick="sq(\'كيف أحل المعادلات التفاضلية؟\')">المعادلات التفاضلية</div>' +
+    '</div></div>';
+}
+
+function esc(t) {
+  return String(t)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/\n/g,'<br>');
+}
+</script>
+</body>
+</html>
